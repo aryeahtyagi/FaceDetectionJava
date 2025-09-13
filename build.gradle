@@ -1,0 +1,18 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("org.bytedeco:opencv-platform:4.9.0-1.5.10")
+    implementation 'com.github.sarxos:webcam-capture:0.3.12'
+
+}
+
+application {
+    // Your main class
+    mainClass = 'org.example.PoseUnlocker'
+}
