@@ -12,8 +12,14 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
 
 public class ProfileUpdater {
+
+    static  Path path = Paths.get("src/main/resources/logs.txt");
 
     public static void focusConsole(Robot robot) throws InterruptedException {
         // Adjust these coordinates based on your screen resolution and DevTools layout
@@ -71,6 +77,8 @@ public class ProfileUpdater {
                             "let ta=document.getElementById('resumeHeadlineTxt')",
                             "let x= ta.value.endsWith(' ')",
                             "ta.value = x?ta.value.slice(0,-1):ta.value+' ';",
+                            "ta.dispatchEvent(new Event('input'));",
+                            "ta.dispatchEvent(new Event('change'));" ,
                             "document.querySelector('button.btn-dark-ot[type=\"submit\"]').click();"
                     };
 
@@ -108,7 +116,14 @@ public class ProfileUpdater {
                     System.out.println("✅ JavaScript execution completed!");
                     System.out.println("💡 Developer console is still open - you can see the results there.");
 
+                    String text = LocalDate.now()+" ✅ JavaScript execution completed!\n";
+
+                    Files.write(path, text.getBytes(), java.nio.file.StandardOpenOption.APPEND);
+
                 } catch (AWTException e) {
+
+                    String text = LocalDate.now()+" ⚠️ JavaScript execution Failed! : exception : "+e.toString()+"\n";
+                    Files.write(path, text.getBytes(), java.nio.file.StandardOpenOption.APPEND);
                     throw new RuntimeException(e);
                 }
 
