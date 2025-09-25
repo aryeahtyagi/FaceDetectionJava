@@ -131,9 +131,8 @@ public class ProfileUpdater {
             }
 
 
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
+        } catch (InterruptedException | IOException e) {
+            System.out.println("✅ opening browser failed!"+e.toString());
             throw new RuntimeException(e);
         }
 
